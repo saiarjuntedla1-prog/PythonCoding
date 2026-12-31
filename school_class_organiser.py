@@ -16,20 +16,18 @@ print(len(classmates))
 print(classmates[0])
 print(classmates[-1])
 print(classmates[0:3])
-print("Total students: ?")  # (given) placeholder: replace this line
 
 # Step 3: change the list.
 def remove_student(names, name):
     """Remove name only if it is in the list. O(n): 'in' and remove() each walk the list."""
     # TODO 2: if name is in names, remove it and return True;
     if name in names:
-        classmates.remove(name)
+        names.remove(name)
         return True
     #   otherwise return False (so a missing name never crashes the program).
     else:
         return False
     #   Check: "Remove Kevin (not in class): False" and Dan is gone from the sorted list. 
-    return False  # (given) placeholder: replace this line
 
 
 classmates.append("Maria")                                    # (given) B: O(1), adds to the end
@@ -45,9 +43,13 @@ print("\nTeacher:", teacher)
 
 # Step 5: read, update, add and remove keys.
 # TODO 3: print the subject with square brackets, 
-print(teacher[1])
+print(teacher["subject"])
+print(teacher.get("email", "Not Found"))
 # print the email with
 #   get() and the default "Not found", set experience to 6, add the key "room" with the value
+teacher["experience"]=6
+teacher["room"]= "Lab 2"
+teacher.pop("experience")
 #   "Lab 2", then pop "experience".
 #   Check: "Email: Not found", then the final dictionary has name, subject and room.
 print("Updated teacher:", teacher)
@@ -55,19 +57,18 @@ print("Updated teacher:", teacher)
 # Step 6: two lists that line up, position by position.
 roll_numbers = [1, 2, 3, 4, 5]                                 # (given) E
 # TODO 4: build a dictionary called directory that maps each roll number
+directory=dict(zip(roll_numbers,classmates))
 #   to the name at the same position in classmates (use zip, then dict).
 #   Check: "Directory: {1: 'Aiden', 2: 'Maria', 3: 'Paula', 4: 'Ricky', 5: 'Sonia'}".
-directory = {}  # (given) placeholder: replace this line
 print("\nDirectory:", directory)
 
 
 def find_by_roll(book, roll):
     """O(1) on average: a dictionary jumps straight to the key."""
     # TODO 5: return the name for roll, or the text "No student with that roll
-    #   number" when roll is not a key (use get with a default).
+    #   number" when roll is not a key (use get with a default)
     #   Check: "Roll 3: Paula" and "Roll 9: No student with that roll number".
-    return "not written yet"  # (given) placeholder: replace this line
-
+    return book.get(roll, "no student with the roll number")
 
 roll = int(input("Roll number to look up? "))
 print(f"Roll {roll}:", find_by_roll(directory, roll))
